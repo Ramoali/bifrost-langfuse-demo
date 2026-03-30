@@ -1,0 +1,9 @@
+# Environment variables
+.env
+
+# SQLite database files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Docker volumes

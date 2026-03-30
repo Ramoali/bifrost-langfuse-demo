@@ -1,0 +1,51 @@
+{
+  "client": {
+    "enable_logging": true,
+    "log_retention_days": 30
+  },
+  "config_store": {
+    "enabled": true,
+    "type": "postgres",
+    "config": {
+      "host": "env.BIFROST_DB_HOST",
+      "port": "env.BIFROST_DB_PORT",
+      "user": "env.BIFROST_DB_USER",
+      "password": "env.BIFROST_DB_PASSWORD",
+      "db_name": "env.BIFROST_DB_NAME",
+      "ssl_mode": "disable"
+    }
+  },
+  "logs_store": {
+    "enabled": true,
+    "type": "postgres",
+    "config": {
+      "host": "env.BIFROST_DB_HOST",
+      "port": "env.BIFROST_DB_PORT",
+      "user": "env.BIFROST_DB_USER",
+      "password": "env.BIFROST_DB_PASSWORD",
+      "db_name": "env.BIFROST_DB_NAME",
+      "ssl_mode": "disable"
+    }
+  },
+  "vector_store": {
+    "enabled": true,
+    "type": "redis",
+    "config": {
+      "addr": "env.BIFROST_REDIS_ADDR"
+    }
+  },
+  "plugins": [
+    {
+      "enabled": true,
+      "name": "semantic_cache",
+      "config": {
+        "ttl": 2592000,
+        "threshold": 0.8,
+        "provider": "ollama",
+        "embedding_model": "nomic-embed-text",
+        "keys": ["7b293740-cd70-4e57-856d-c780a7844232"],
+        "cleanup_on_shutdown": false
+      }
+    }
+  ]
+}
