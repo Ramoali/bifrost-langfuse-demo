@@ -13,72 +13,17 @@ services:
       timeout: 5s
       retries: 10
 
-  langfuse-clickhouse:
-    image: clickhouse/clickhouse-server:24.12-alpine
-    environment:
-      CLICKHOUSE_USER: clickhouse
-      CLICKHOUSE_PASSWORD: clickhouse
-      CLICKHOUSE_DEFAULT_ACCESS_MANAGEMENT: 1
-    volumes:
-      - langfuse-clickhouse:/var/lib/clickhouse
-      - ./clickhouse-config.xml:/etc/clickhouse-server/config.d/listen.xml:ro
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8123/ping || exit 1"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
-  langfuse-redis:
-    image: redis:7-alpine
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
   langfuse-web:
-    image: langfuse/langfuse:3
+    image: langfuse/langfuse:2
     ports:
       - "3001:3000"
     depends_on:
       langfuse-db:
         condition: service_healthy
-      langfuse-clickhouse:
-        condition: service_healthy
-      langfuse-redis:
-        condition: service_healthy
     environment:
       DATABASE_URL: postgresql://langfuse:langfuse@langfuse-db:5432/langfuse
-      CLICKHOUSE_MIGRATION_URL: clickhouse://langfuse-clickhouse:9000
-      CLICKHOUSE_URL: http://langfuse-clickhouse:8123
-      CLICKHOUSE_USER: clickhouse
-      CLICKHOUSE_PASSWORD: clickhouse
-      REDIS_CONNECTION_STRING: redis://langfuse-redis:6379
       NEXTAUTH_SECRET: supersecretdemo1234
       SALT: supersaltdemo5678
-      ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
-      NEXTAUTH_URL: http://localhost:3001
-      LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "true"
-
-  langfuse-worker:
-    image: langfuse/langfuse-worker:3
-    depends_on:
-      langfuse-db:
-        condition: service_healthy
-      langfuse-clickhouse:
-        condition: service_healthy
-      langfuse-redis:
-        condition: service_healthy
-    environment:
-      DATABASE_URL: postgresql://langfuse:langfuse@langfuse-db:5432/langfuse
-      CLICKHOUSE_MIGRATION_URL: clickhouse://langfuse-clickhouse:9000
-      CLICKHOUSE_URL: http://langfuse-clickhouse:8123
-      CLICKHOUSE_USER: clickhouse
-      CLICKHOUSE_PASSWORD: clickhouse
-      REDIS_CONNECTION_STRING: redis://langfuse-redis:6379
-      NEXTAUTH_SECRET: supersecretdemo1234
-      SALT: supersaltdemo5678
-      ENCRYPTION_KEY: "0000000000000000000000000000000000000000000000000000000000000000"
       NEXTAUTH_URL: http://localhost:3001
       LANGFUSE_ENABLE_EXPERIMENTAL_FEATURES: "true"
 
@@ -150,7 +95,6 @@ services:
 
 volumes:
   langfuse-postgres:
-  langfuse-clickhouse:
   bifrost-postgres:
   bifrost-redis-data:
   ollama-data:

@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 REQUIRED_VARS = ["OPENROUTER_API_KEY", "LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY"]
-LANGFUSE_HOST = "http://localhost:3000"
+LANGFUSE_HOST = "http://localhost:3001"
 BIFROST_BASE_URL = "http://localhost:8080/openai"
 MODEL = "openrouter/openai/gpt-4o-mini"
 FALLBACK_SYSTEM_PROMPT = "You are a helpful assistant for an AI demo. Be concise and clear."
@@ -37,7 +37,7 @@ def fetch_system_prompt(langfuse_client):
     except Exception as e:
         print(f"[Warning] Could not fetch prompt 'demo-assistant' from Langfuse: {e}")
         print(f"[Warning] Using hardcoded fallback system prompt.")
-        print(f"[Tip]     Create the prompt in Langfuse: http://localhost:3000 → Prompts → New Prompt")
+        print(f"[Tip]     Create the prompt in Langfuse: http://localhost:3001 -> Prompts -> New Prompt")
         return FALLBACK_SYSTEM_PROMPT
 
 
@@ -113,8 +113,8 @@ def run_demo(question: str):
     print("-" * 60)
 
     print("\n[Done] Check these URLs:")
-    print(f"  Langfuse traces  → {LANGFUSE_HOST}/traces")
-    print("  Bifrost dashboard → http://localhost:8080")
+    print(f"  Langfuse traces  -> {LANGFUSE_HOST}/traces")
+    print("  Bifrost dashboard -> http://localhost:8080")
 
 
 if __name__ == "__main__":

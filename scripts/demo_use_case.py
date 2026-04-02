@@ -21,7 +21,7 @@ from langfuse import Langfuse
 load_dotenv()
 
 # ── Config ──────────────────────────────────────────────────────────────────
-LANGFUSE_HOST    = "http://localhost:3000"
+LANGFUSE_HOST    = "http://localhost:3001"
 BIFROST_BASE_URL = "http://localhost:8080/openai"
 BIFROST_MODEL    = "openrouter/openai/gpt-4o-mini"
 PROMPT_NAME      = "support-bot"
